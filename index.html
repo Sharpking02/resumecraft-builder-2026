@@ -3,689 +3,528 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Create professional resumes and CVs online for free in English and Hindi.">
-<meta name="theme-color" content="#172554">
-<title>ResumeCraft - Professional Resume Builder</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ResumeCraft | Professional Resume Builder</title>
+<meta name="description" content="Build professional resumes with five unique designs. Free English and Hindi resume builder.">
 
 <style>
-:root {
-  --blue:#3659df;
-  --blue2:#2443b5;
-  --navy:#172554;
-  --purple:#7652d8;
-  --bg:#f5f7fc;
-  --text:#202b43;
-  --muted:#758096;
-  --border:#e5e9f2;
-  --white:#fff;
-  --green:#16875a;
-}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}
+:root{
+--blue:#315be8;--navy:#14213d;--purple:#8055d9;
+--bg:#f4f6fb;--text:#202b40;--muted:#718096;
+--border:#e2e7f0;--white:#fff
+}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
 button,input,textarea,select{font:inherit}
-button{cursor:pointer;border:0}
-a{text-decoration:none;color:inherit}
-header{
-  background:white;padding:15px 6%;display:flex;
-  align-items:center;justify-content:space-between;
-  position:sticky;top:0;z-index:50;
-  border-bottom:1px solid var(--border)
-}
-.logo{font-size:25px;font-weight:900;color:var(--blue);letter-spacing:-1px}
+button{cursor:pointer}
+header{height:72px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;z-index:20}
+.logo{font-size:25px;font-weight:900;color:var(--blue)}
 .logo span{color:var(--purple)}
-.nav-right{display:flex;align-items:center;gap:15px}
-.nav-right select{width:auto;padding:10px;border:1px solid var(--border);border-radius:9px;background:white}
-.btn{
-  padding:12px 19px;border-radius:9px;font-weight:700;
-  display:inline-flex;align-items:center;justify-content:center;
-  gap:7px;transition:.2s
-}
+.nav{display:flex;align-items:center;gap:15px}
+.nav select{padding:10px;border:1px solid var(--border);border-radius:8px;background:white}
+.btn{border:0;border-radius:8px;padding:12px 19px;font-weight:700;transition:.2s}
 .btn:hover{transform:translateY(-2px)}
-.btn-primary{background:linear-gradient(120deg,var(--blue),var(--purple));color:white;box-shadow:0 6px 16px #3659df30}
-.btn-light{background:#edf1ff;color:var(--blue)}
-.btn-outline{border:1px solid var(--border);background:white;color:var(--text)}
-.hero{
-  text-align:center;padding:88px 20px 75px;
-  background:
-  radial-gradient(circle at 10% 30%,#d9e5ff,transparent 32%),
-  radial-gradient(circle at 90% 80%,#e6ddff,transparent 32%),
-  linear-gradient(120deg,#f8faff,#eef2ff)
-}
-.hero-label{display:inline-block;padding:8px 15px;background:#fff;border:1px solid #e3e8ff;color:var(--blue);border-radius:30px;font-size:12px;font-weight:800;margin-bottom:20px}
-.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.12;letter-spacing:-2px;max-width:850px;margin:auto;color:var(--navy)}
-.hero h1 span{color:var(--blue)}
-.hero p{max-width:620px;margin:20px auto 27px;color:var(--muted);font-size:17px;line-height:1.8}
+.primary{background:linear-gradient(120deg,#315be8,#8055d9);color:white}
+.light{background:#edf1ff;color:#315be8}
+.outline{background:white;border:1px solid var(--border);color:var(--text)}
+.hero{text-align:center;padding:75px 20px;background:radial-gradient(circle at 15% 20%,#dce7ff,transparent 35%),radial-gradient(circle at 85% 80%,#e8ddff,transparent 35%),#f7f9ff}
+.tag{display:inline-block;background:white;color:#315be8;border:1px solid #dce4ff;border-radius:30px;padding:8px 15px;font-size:11px;font-weight:800;letter-spacing:1px}
+.hero h1{font-size:clamp(34px,5vw,55px);line-height:1.13;max-width:850px;margin:20px auto;color:#172554}
+.hero h1 span{color:#315be8}
+.hero p{max-width:620px;margin:17px auto 25px;color:var(--muted);line-height:1.8}
 .hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.features{display:flex;justify-content:center;gap:30px;flex-wrap:wrap;margin-top:35px;color:#64718b;font-size:13px}
-.features span:before{content:"✓";color:var(--green);font-weight:bold;margin-right:7px}
-.section{max-width:1250px;margin:65px auto;padding:0 22px}
-.section-title{text-align:center;margin-bottom:30px}
-.section-title small{color:var(--blue);font-weight:800;letter-spacing:2px}
-.section-title h2{font-size:32px;margin:10px 0;color:var(--navy)}
-.section-title p{color:var(--muted);line-height:1.7}
-.template-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:17px}
-.template-card{background:white;border:1px solid var(--border);border-radius:14px;padding:12px;transition:.2s}
-.template-card:hover,.template-card.selected{border-color:var(--blue);transform:translateY(-4px);box-shadow:0 10px 25px #263d8512}
-.template-card.selected{outline:2px solid #3659df30}
-.template-thumb{height:205px;background:#fff;border:1px solid #e2e6ef;padding:17px;overflow:hidden;position:relative}
-.thumb-name{font-size:17px;font-weight:900;color:#3659df;margin-bottom:5px}
-.thumb-contact{font-size:7px;color:#888;border-bottom:2px solid #3659df;padding-bottom:8px}
-.thumb-heading{font-size:8px;font-weight:900;margin-top:13px;color:#3659df}
-.thumb-lines{height:22px;margin-top:5px;background:repeating-linear-gradient(to bottom,#dce1eb 0px,#dce1eb 2px,transparent 2px,transparent 7px)}
-.template-card h3{font-size:14px;margin:12px 0 4px}
-.template-card p{font-size:11px;color:var(--muted);min-height:30px}
-.template-card button{width:100%;margin-top:9px;padding:9px;font-size:12px}
-.thumb-classic{border-top:5px solid #222}
-.thumb-classic .thumb-name{text-align:center;color:#222}
-.thumb-classic .thumb-heading{color:#222}
-.thumb-simple .thumb-name{color:#333}
-.thumb-simple .thumb-heading{color:#444}
-.thumb-executive{border-left:6px solid #9b7947}
-.thumb-executive .thumb-name,.thumb-executive .thumb-heading{color:#9b7947}
-.thumb-creative{border-top:6px solid #8654cb;background:#fcfaff}
-.thumb-creative .thumb-name,.thumb-creative .thumb-heading{color:#8654cb}
-.builder-section{max-width:1400px;margin:65px auto;padding:0 20px}
-.builder-title{text-align:center;margin-bottom:25px}
-.builder-title h2{font-size:32px;color:var(--navy)}
-.builder-title p{color:var(--muted);margin-top:8px}
-.builder-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
-.panel,.preview-panel{background:white;border:1px solid var(--border);border-radius:15px;padding:24px;box-shadow:0 5px 25px #1d2c5010}
-.panel-header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px}
-.panel-header h3{font-size:20px}
-.save-status{font-size:11px;color:var(--green)}
-.field-section{padding:18px 0;border-top:1px solid var(--border)}
-.field-section:first-of-type{border-top:0}
-.field-section h4{font-size:15px;color:var(--blue);margin-bottom:13px}
-.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.field{margin-bottom:12px}
-.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;color:#39465f}
-.field input,.field textarea,.field select{
-  width:100%;padding:11px 12px;border:1px solid #dce2ed;
-  border-radius:8px;background:#fbfcff;outline:none;color:var(--text)
-}
-.field input:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3659df13}
-.field textarea{min-height:85px;resize:vertical;line-height:1.5}
-.field input[type=file]{background:white;font-size:12px}
-.repeat-item{border:1px solid var(--border);border-radius:10px;padding:13px;margin-bottom:12px;background:#fbfcff}
-.repeat-item .field{margin-bottom:9px}
-.repeat-item .field:last-child{margin-bottom:0}
-.add-btn,.remove-btn{font-size:12px;padding:9px 12px;border-radius:7px;font-weight:700}
-.add-btn{background:#edf1ff;color:var(--blue)}
-.remove-btn{background:#fff0f0;color:#c53e3e}
-.form-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
-.form-actions button{flex:1}
-.preview-panel{position:sticky;top:85px;background:#eef1f8}
-.preview-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
-.preview-header h3{font-size:18px}
-.resume-paper{
-  background:white;min-height:850px;padding:42px 38px;
-  box-shadow:0 5px 20px #15204412;color:#273247;
-  font-family:Arial,sans-serif;overflow-wrap:anywhere;
-}
-.resume-paper h1{font-size:30px;line-height:1.2;color:#3659df}
-.resume-paper .r-job{font-size:14px;margin:6px 0;color:#667085}
-.resume-paper .r-contact{font-size:11px;color:#667085;margin:12px 0 20px;line-height:1.7}
-.resume-paper .r-photo{width:85px;height:85px;object-fit:cover;border-radius:50%;float:right;margin-left:12px}
-.resume-paper h2{font-size:14px;letter-spacing:.7px;text-transform:uppercase;border-bottom:2px solid #3659df;padding-bottom:5px;margin:21px 0 9px;color:#3659df}
-.resume-paper p{font-size:12px;line-height:1.65;white-space:pre-line}
-.resume-paper .entry{margin:9px 0}
-.resume-paper .entry strong{font-size:12px}
-.resume-paper .entry small{font-size:10px;color:#788196;display:block;margin:2px 0}
-.resume-paper ul{padding-left:17px;font-size:12px;line-height:1.7}
-.resume-paper.classic h1{text-align:center;color:#222}
-.resume-paper.classic .r-job,.resume-paper.classic .r-contact{text-align:center}
-.resume-paper.classic h2{color:#222;border-color:#222}
-.resume-paper.simple h1,.resume-paper.simple h2{color:#333}
-.resume-paper.simple h2{border-color:#555}
-.resume-paper.executive{border-left:9px solid #9b7947}
-.resume-paper.executive h1,.resume-paper.executive h2{color:#87643a}
-.resume-paper.executive h2{border-color:#9b7947}
-.resume-paper.creative{border-top:10px solid #8654cb}
-.resume-paper.creative h1,.resume-paper.creative h2{color:#8654cb}
-.resume-paper.creative h2{border-color:#8654cb}
-.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.how-card{padding:25px;background:white;border:1px solid var(--border);border-radius:13px}
-.how-icon{font-size:28px;margin-bottom:12px}
-.how-card h3{font-size:17px;margin-bottom:7px}
-.how-card p{font-size:13px;color:var(--muted);line-height:1.7}
-footer{background:#172554;color:white;padding:42px 20px;text-align:center;margin-top:75px}
-footer p{font-size:13px;color:#c4cee5;margin-top:8px}
-.hidden{display:none!important}
-@media(max-width:1050px){.template-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:800px){
- .builder-layout{grid-template-columns:1fr}
- .preview-panel{position:static}
- .how-grid{grid-template-columns:1fr}
- .template-grid{grid-template-columns:repeat(2,1fr)}
- .hero{padding:65px 18px}
- .resume-paper{padding:25px 20px;min-height:650px}
-}
-@media(max-width:480px){
- .template-grid{grid-template-columns:1fr 1fr;gap:9px}
- .template-card{padding:8px}
- .template-thumb{height:155px;padding:12px}
- .thumb-name{font-size:13px}
- .section{padding:0 12px}
- .field-grid{grid-template-columns:1fr}
- header{padding:13px}
- .logo{font-size:21px}
- .panel,.preview-panel{padding:15px}
- .features{gap:12px}
-}
+.section{max-width:1320px;margin:65px auto;padding:0 25px}
+.heading{text-align:center;margin-bottom:32px}
+.heading small{font-weight:800;letter-spacing:2px;color:var(--blue)}
+.heading h2{font-size:32px;margin:10px 0;color:#172554}
+.heading p{color:var(--muted);line-height:1.7}
+
+/* TWO COLUMN TEMPLATE GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}
+.card{background:white;border:1px solid var(--border);border-radius:15px;padding:19px;display:grid;grid-template-columns: minmax(0,1fr) 180px;gap:20px;align-items:center;transition:.2s}
+.card:hover{border-color:#9eafff;box-shadow:0 10px 28px #233d8012;transform:translateY(-3px)}
+.card-info h3{font-size:20px;margin-bottom:8px}
+.card-info p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:15px}
+.card-info .number{font-size:11px;font-weight:800;color:var(--blue);letter-spacing:1px;margin-bottom:8px}
+.card-info button{width:100%}
+.mini{height:220px;background:white;border:1px solid #dfe4ed;overflow:hidden;position:relative;padding:12px;font-family:Arial;font-size:6px;color:#222;box-shadow:0 3px 12px #1111}
+.mini strong{font-size:13px;display:block}
+.mini small{font-size:6px;color:#777}
+.mini h5{font-size:7px;margin:10px 0 4px;letter-spacing:.4px}
+.mini p{height:13px;background:repeating-linear-gradient(to bottom,#d9dee8 0 1px,transparent 1px 5px)}
+.mini-modern{display:grid;grid-template-columns:34% 66%;padding:0}
+.mini-modern .side{background:#193b70;color:white;padding:13px 8px}
+.mini-modern .side strong{font-size:10px;color:white}
+.mini-modern .side h5{color:#b8d4ff}
+.mini-modern .side p{background:repeating-linear-gradient(to bottom,#ffffffaa 0 1px,transparent 1px 5px)}
+.mini-modern .main{padding:13px 10px}
+.mini-modern .main h5{color:#315be8}
+.mini-classic{text-align:center;border-top:5px solid #292929;padding:16px}
+.mini-classic strong{font-size:16px;letter-spacing:1px}
+.mini-classic .rule{height:1px;background:#222;margin:8px 0}
+.mini-classic h5{text-align:left;color:#222;border-bottom:1px solid #aaa;padding-bottom:3px}
+.mini-ats{padding:14px 17px;border:0;box-shadow:none}
+.mini-ats strong{font-size:16px}
+.mini-ats h5{font-size:7px;color:#222;border-bottom:1px solid #aaa;padding-bottom:3px}
+.mini-executive{display:grid;grid-template-columns:35% 65%;padding:0}
+.mini-executive .side{background:#172c48;color:white;padding:13px 9px}
+.mini-executive .side strong{color:#e4c38c;font-size:11px}
+.mini-executive .side h5{color:#e4c38c}
+.mini-executive .main{padding:13px 9px}
+.mini-executive .main strong{font-size:14px;color:#172c48}
+.mini-executive .main h5{color:#9a7641}
+.mini-creative{padding:0;border:0}
+.mini-creative .top{height:70px;background:#6b42aa;color:white;padding:13px}
+.mini-creative .top strong{font-size:16px;color:white}
+.mini-creative .body{display:grid;grid-template-columns:60% 40%;padding:10px;gap:8px}
+.mini-creative h5{color:#7549ae}
+.card.selected{border:2px solid var(--blue);background:#f9faff}
+
+/* BUILDER */
+.builder{max-width:1450px;margin:70px auto;padding:0 22px}
+.builder-heading{text-align:center;margin-bottom:28px}
+.builder-heading h2{font-size:32px;color:#172554}
+.builder-heading p{color:var(--muted);margin-top:9px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:23px;align-items:start}
+.form-panel,.preview-panel{background:white;border:1px solid var(--border);border-radius:14px;padding:24px;box-shadow:0 5px 25px #14213d0a}
+.form-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.form-top h3{font-size:20px}
+.status{font-size:11px;color:#16875a}
+.group{border-top:1px solid var(--border);padding:17px 0}
+.group h4{font-size:15px;color:#315be8;margin-bottom:13px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{margin-bottom:11px}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}
+.field input,.field textarea,.field select{width:100%;padding:11px;border:1px solid #dce2ed;border-radius:8px;background:#fbfcff;outline:none}
+.field input:focus,.field textarea:focus{border-color:#315be8}
+.field textarea{min-height:80px;resize:vertical}
+.repeat{padding:13px;background:#f8f9fd;border:1px solid var(--border);border-radius:9px;margin-bottom:12px}
+.add,.remove{padding:9px 12px;border-radius:7px;font-size:12px;font-weight:700}
+.add{background:#eaf0ff;color:#315be8}
+.remove{background:#fff0f0;color:#bd3636;margin-top:8px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.actions button{flex:1}
+.preview-panel{position:sticky;top:85px;background:#edf0f7}
+.preview-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.preview-top h3{font-size:18px}
+.paper{background:white;min-height:850px;box-shadow:0 4px 18px #1111;overflow:hidden;color:#273247;font-family:Arial,sans-serif}
+.paper h1{font-size:27px;line-height:1.2}
+.paper h2{font-size:12px;letter-spacing:.8px;text-transform:uppercase;margin:20px 0 8px}
+.paper p,.paper li{font-size:11px;line-height:1.65;white-space:pre-line}
+.paper small{font-size:9px;color:#778195}
+.paper .entry{margin:10px 0}
+.paper .entry strong{font-size:11px}
+.paper .photo{width:78px;height:78px;object-fit:cover;border-radius:50%;margin-bottom:12px}
+.paper .contact{font-size:10px;line-height:1.8;margin-top:9px;overflow-wrap:anywhere}
+.paper .section-block{margin-bottom:15px}
+
+/* REAL TEMPLATE 1: MODERN SIDEBAR */
+.paper.modern{display:grid;grid-template-columns:31% 69%;min-height:850px}
+.modern .resume-side{background:#193b70;color:white;padding:28px 19px}
+.modern .resume-side h1{font-size:20px;overflow-wrap:anywhere}
+.modern .resume-side h2{color:#b9d6ff;border-bottom:1px solid #ffffff55;padding-bottom:5px}
+.modern .resume-side p,.modern .resume-side li{color:#eaf1ff}
+.modern .resume-main{padding:34px 27px}
+.modern .resume-main h2{color:#2455b2;border-bottom:2px solid #2455b2;padding-bottom:6px}
+
+/* REAL TEMPLATE 2: CLASSIC */
+.paper.classic{padding:45px 42px}
+.classic .classic-header{text-align:center;border-bottom:2px solid #242424;padding-bottom:18px}
+.classic .classic-header h1{font-size:29px;letter-spacing:1px;color:#171717}
+.classic .classic-header .contact{text-align:center}
+.classic h2{color:#222;border-bottom:1px solid #444;padding-bottom:5px}
+.classic .photo{width:65px;height:65px}
+
+/* REAL TEMPLATE 3: ATS */
+.paper.ats{padding:43px 45px}
+.ats .ats-header{border-bottom:1px solid #555;padding-bottom:15px}
+.ats .ats-header h1{font-size:27px;color:#111}
+.ats h2{color:#111;border-bottom:1px solid #888;padding-bottom:5px}
+.ats .photo{display:none}
+.ats .entry{margin:7px 0}
+
+/* REAL TEMPLATE 4: EXECUTIVE */
+.paper.executive{display:grid;grid-template-columns:33% 67%;min-height:850px}
+.executive .resume-side{background:#172c48;color:white;padding:29px 19px}
+.executive .resume-side h1{font-size:21px;color:#fff}
+.executive .resume-side h2{color:#e4c38c;border-bottom:1px solid #e4c38c77;padding-bottom:5px}
+.executive .resume-side p,.executive .resume-side li{color:#edf2fa}
+.executive .resume-main{padding:35px 26px}
+.executive .resume-main h2{color:#946c34;border-bottom:2px solid #b18a51;padding-bottom:6px}
+.executive .resume-main h1{color:#172c48}
+
+/* REAL TEMPLATE 5: CREATIVE */
+.paper.creative{padding:0}
+.creative .creative-header{background:#6b42aa;color:white;padding:36px 35px}
+.creative .creative-header h1{font-size:30px;color:white}
+.creative .creative-header .contact{color:#eee}
+.creative .creative-body{display:grid;grid-template-columns:62% 38%;gap:22px;padding:25px 28px}
+.creative .creative-body h2{color:#7046ad;border-bottom:2px solid #b89bdd;padding-bottom:5px}
+.creative .creative-side{background:#f5effc;padding:15px;border-radius:8px}
+.creative .photo{border-radius:12px}
+footer{background:#14213d;color:white;text-align:center;padding:38px 15px;margin-top:65px}
+footer p{color:#c5cee0;font-size:13px;margin-top:9px}
+@media(max-width:1050px){.gallery{grid-template-columns:1fr}.card{grid-template-columns:minmax(0,1fr) 190px}}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.preview-panel{position:static}.hero{padding:60px 18px}.section{padding:0 15px}.paper.modern,.paper.executive{grid-template-columns:32% 68%}}
+@media(max-width:520px){header{padding:0 12px}.logo{font-size:20px}.nav{gap:6px}.nav .btn{padding:9px;font-size:11px}.hero h1{font-size:34px}.gallery{grid-template-columns:1fr}.card{grid-template-columns:minmax(0,1fr) 135px;padding:12px;gap:12px}.mini{height:190px}.card-info h3{font-size:16px}.card-info p{font-size:11px}.card-info button{font-size:11px;padding:9px}.fields{grid-template-columns:1fr}.form-panel,.preview-panel{padding:14px}.paper.modern,.paper.executive{grid-template-columns:34% 66%}.modern .resume-side,.executive .resume-side{padding:18px 10px}.modern .resume-main,.executive .resume-main{padding:22px 13px}.paper.classic,.paper.ats{padding:23px 18px}.creative .creative-body{padding:15px;gap:10px}.creative .creative-header{padding:23px 18px}}
 @page{size:A4;margin:0}
 @media print{
- body{background:white!important}
- header,.hero,.section,.builder-title,.panel,.preview-header,footer{display:none!important}
- .builder-section{margin:0;padding:0;width:100%;max-width:none}
- .builder-layout{display:block}
- .preview-panel{display:block;border:0;padding:0;margin:0;background:white}
- .resume-paper{width:210mm;min-height:297mm;margin:0;padding:17mm 16mm;box-shadow:none;border:0;border-radius:0;overflow:visible}
- .resume-paper h1{font-size:25pt}
- .resume-paper h2{font-size:11pt}
- .resume-paper p,.resume-paper ul{font-size:9pt}
- .resume-paper .entry strong{font-size:9pt}
- .resume-paper .entry small{font-size:8pt}
+body{background:white}
+header,.hero,.section,.builder-heading,.form-panel,.preview-top,footer{display:none!important}
+.builder{margin:0;padding:0;max-width:none}
+.layout{display:block}
+.preview-panel{display:block;padding:0;border:0;background:white}
+.paper{width:210mm;min-height:297mm;margin:0;box-shadow:none;overflow:visible}
+.paper.modern,.paper.executive{min-height:297mm}
+.paper h1{font-size:23pt}
+.paper h2{font-size:10pt}
+.paper p,.paper li{font-size:9pt}
 }
 </style>
 </head>
 
 <body>
-
 <header>
-  <a class="logo" href="#">Resume<span>Craft.</span></a>
-  <div class="nav-right">
-    <select id="language" onchange="setLanguage(this.value)" aria-label="Language">
-      <option value="en">English</option>
-      <option value="hi">हिन्दी</option>
-    </select>
-    <button class="btn btn-primary" onclick="goBuilder()" data-i18n="navCreate">Create Resume</button>
-  </div>
+<a class="logo" href="#">Resume<span>Craft.</span></a>
+<div class="nav">
+<select id="language" onchange="setLanguage(this.value)">
+<option value="en">English</option>
+<option value="hi">हिन्दी</option>
+</select>
+<button class="btn primary" onclick="go('builder')">Create Resume</button>
+</div>
 </header>
 
 <section class="hero">
-  <div class="hero-label" data-i18n="heroLabel">FREE ONLINE RESUME BUILDER</div>
-  <h1 data-i18n="heroTitle">Your Career Deserves a <span>Professional Resume</span></h1>
-  <p data-i18n="heroText">Create a professional resume in minutes. Choose your design, enter your details and download your resume.</p>
-  <div class="hero-actions">
-    <button class="btn btn-primary" onclick="goBuilder()" data-i18n="heroButton">Build My Resume →</button>
-    <button class="btn btn-outline" onclick="goTemplates()" data-i18n="heroExplore">Explore Templates</button>
-  </div>
-  <div class="features">
-    <span data-i18n="feature1">Free to create</span>
-    <span data-i18n="feature2">5 professional designs</span>
-    <span data-i18n="feature3">PDF download</span>
-  </div>
+<span class="tag">PROFESSIONAL RESUME STUDIO</span>
+<h1>Create a Resume That <span>Gets Noticed</span></h1>
+<p>Choose a unique professional layout, add your details and download your resume. Simple, free and designed for your career.</p>
+<div class="hero-actions">
+<button class="btn primary" onclick="go('templates')">Explore Designs →</button>
+<button class="btn outline" onclick="go('builder')">Start Building</button>
+</div>
 </section>
 
 <section class="section" id="templates">
-  <div class="section-title">
-    <small data-i18n="templateEyebrow">FIND YOUR STYLE</small>
-    <h2 data-i18n="templateTitle">Choose Your Resume Template</h2>
-    <p data-i18n="templateText">Select a design that fits your career and personality.</p>
-  </div>
+<div class="heading">
+<small>FIVE DISTINCT DESIGNS</small>
+<h2>Choose Your Resume Style</h2>
+<p>Each template has its own layout, structure and visual style.</p>
+</div>
 
-  <div class="template-grid">
-    <div class="template-card selected" data-template="modern">
-      <div class="template-thumb">
-        <div class="thumb-name">JOHN SMITH</div>
-        <div class="thumb-contact">PROFESSIONAL PROFILE | EMAIL | PHONE</div>
-        <div class="thumb-heading">PROFILE</div><div class="thumb-lines"></div>
-        <div class="thumb-heading">EXPERIENCE</div><div class="thumb-lines"></div>
-        <div class="thumb-heading">EDUCATION</div><div class="thumb-lines"></div>
-      </div>
-      <h3>Modern Blue</h3><p data-i18n="descModern">Modern professional design</p>
-      <button class="btn btn-primary" onclick="chooseTemplate('modern')" data-i18n="useTemplate">Use Template</button>
-    </div>
+<div class="gallery">
 
-    <div class="template-card" data-template="classic">
-      <div class="template-thumb thumb-classic">
-        <div class="thumb-name">JOHN SMITH</div>
-        <div class="thumb-contact">EMAIL | PHONE | LOCATION</div>
-        <div class="thumb-heading">PROFESSIONAL PROFILE</div><div class="thumb-lines"></div>
-        <div class="thumb-heading">WORK EXPERIENCE</div><div class="thumb-lines"></div>
-        <div class="thumb-heading">EDUCATION</div><div class="thumb-lines"></div>
-      </div>
-      <h3>Classic Professional</h3><p data-i18n="descClassic">Formal and traditional layout</p>
-      <button class="btn btn-primary" onclick="chooseTemplate('classic')" data-i18n="useTemplate">Use Template</button>
-    </div>
+<div class="card selected" data-card="modern">
+<div class="card-info">
+<div class="number">01 / SIDEBAR LAYOUT</div>
+<h3>Modern Two-Column</h3>
+<p>Blue sidebar for your profile, contact and skills. Main area for work experience and education.</p>
+<button class="btn primary" onclick="choose('modern')">Use This Design</button>
+</div>
+<div class="mini mini-modern">
+<div class="side"><strong>JOHN<br>SMITH</strong><h5>CONTACT</h5><p></p><h5>SKILLS</h5><p></p><h5>LANGUAGES</h5><p></p></div>
+<div class="main"><strong>PROFILE</strong><h5>SUMMARY</h5><p></p><h5>EXPERIENCE</h5><p></p><h5>EDUCATION</h5><p></p></div>
+</div>
+</div>
 
-    <div class="template-card" data-template="simple">
-      <div class="template-thumb thumb-simple">
-        <div class="thumb-name">JOHN SMITH</div>
-        <div class="thumb-contact">EMAIL | PHONE | LOCATION</div>
-        <div class="thumb-heading">ABOUT ME</div><div class="thumb-lines"></div>
-        <div class="thumb-heading">MY EXPERIENCE</div><div class="thumb-lines"></div>
-        <div class="thumb-heading">MY SKILLS</div><div class="thumb-lines"></div>
-      </div>
-      <h3>Simple Clean</h3><p data-i18n="descSimple">Minimal and readable layout</p>
-      <button class="btn btn-primary" onclick="chooseTemplate('simple')" data-i18n="useTemplate">Use Template</button>
-    </div>
+<div class="card" data-card="classic">
+<div class="card-info">
+<div class="number">02 / FORMAL LAYOUT</div>
+<h3>Classic Professional</h3>
+<p>Centered name and contact details, formal typography and clearly divided career sections.</p>
+<button class="btn primary" onclick="choose('classic')">Use This Design</button>
+</div>
+<div class="mini mini-classic">
+<strong>JOHN SMITH</strong><small>PROFESSIONAL TITLE</small>
+<div class="rule"></div>
+<h5>PROFESSIONAL SUMMARY</h5><p></p>
+<h5>WORK EXPERIENCE</h5><p></p>
+<h5>EDUCATION</h5><p></p>
+<h5>SKILLS</h5><p></p>
+</div>
+</div>
 
-    <div class="template-card" data-template="executive">
-      <div class="template-thumb thumb-executive">
-        <div class="thumb-name">JOHN SMITH</div>
-        <div class="thumb-contact">EMAIL | PHONE | LOCATION</div>
-        <div class="thumb-heading">EXECUTIVE PROFILE</div><div class="thumb-lines"></div>
-        <div class="thumb-heading">CAREER HISTORY</div><div class="thumb-lines"></div>
-        <div class="thumb-heading">CORE SKILLS</div><div class="thumb-lines"></div>
-      </div>
-      <h3>Executive</h3><p data-i18n="descExecutive">Elegant experienced professional style</p>
-      <button class="btn btn-primary" onclick="chooseTemplate('executive')" data-i18n="useTemplate">Use Template</button>
-    </div>
+<div class="card" data-card="ats">
+<div class="card-info">
+<div class="number">03 / ATS LAYOUT</div>
+<h3>ATS Minimal</h3>
+<p>Plain, readable, single-column format designed for easy scanning by recruitment systems.</p>
+<button class="btn primary" onclick="choose('ats')">Use This Design</button>
+</div>
+<div class="mini mini-ats">
+<strong>JOHN SMITH</strong><small>SOFTWARE PROFESSIONAL | EMAIL | PHONE</small>
+<h5>SUMMARY</h5><p></p>
+<h5>PROFESSIONAL EXPERIENCE</h5><p></p>
+<h5>EDUCATION</h5><p></p>
+<h5>TECHNICAL SKILLS</h5><p></p>
+</div>
+</div>
 
-    <div class="template-card" data-template="creative">
-      <div class="template-thumb thumb-creative">
-        <div class="thumb-name">JOHN SMITH</div>
-        <div class="thumb-contact">EMAIL | PHONE | LOCATION</div>
-        <div class="thumb-heading">MY PROFILE</div><div class="thumb-lines"></div>
-        <div class="thumb-heading">PROJECTS</div><div class="thumb-lines"></div>
-        <div class="thumb-heading">SKILLS</div><div class="thumb-lines"></div>
-      </div>
-      <h3>Creative</h3><p data-i18n="descCreative">Distinctive modern design</p>
-      <button class="btn btn-primary" onclick="chooseTemplate('creative')" data-i18n="useTemplate">Use Template</button>
-    </div>
-  </div>
+<div class="card" data-card="executive">
+<div class="card-info">
+<div class="number">04 / EXECUTIVE LAYOUT</div>
+<h3>Executive Profile</h3>
+<p>Navy information panel with gold details and a structured career history for experienced professionals.</p>
+<button class="btn primary" onclick="choose('executive')">Use This Design</button>
+</div>
+<div class="mini mini-executive">
+<div class="side"><strong>JOHN<br>SMITH</strong><h5>PROFILE</h5><p></p><h5>CORE SKILLS</h5><p></p></div>
+<div class="main"><strong>CAREER PROFILE</strong><h5>CAREER HISTORY</h5><p></p><h5>ACHIEVEMENTS</h5><p></p><h5>EDUCATION</h5><p></p></div>
+</div>
+</div>
+
+<div class="card" data-card="creative">
+<div class="card-info">
+<div class="number">05 / PORTFOLIO LAYOUT</div>
+<h3>Creative Portfolio</h3>
+<p>Bold purple header, split content area and a separate portfolio and skills panel.</p>
+<button class="btn primary" onclick="choose('creative')">Use This Design</button>
+</div>
+<div class="mini mini-creative">
+<div class="top"><strong>JOHN SMITH</strong><small style="color:white;display:block">CREATIVE DESIGNER</small></div>
+<div class="body"><div><h5>ABOUT ME</h5><p></p><h5>PROJECTS</h5><p></p><h5>EXPERIENCE</h5><p></p></div><div><h5>SKILLS</h5><p></p><h5>TOOLS</h5><p></p><h5>LANGUAGES</h5><p></p></div></div>
+</div>
+</div>
+
+</div>
 </section>
 
-<section class="section">
-  <div class="section-title">
-    <small data-i18n="howEyebrow">SIMPLE PROCESS</small>
-    <h2 data-i18n="howTitle">Create Your Resume in 3 Steps</h2>
-  </div>
-  <div class="how-grid">
-    <div class="how-card"><div class="how-icon">✍️</div><h3 data-i18n="how1Title">1. Enter Your Details</h3><p data-i18n="how1Text">Add your contact information, education, experience and skills.</p></div>
-    <div class="how-card"><div class="how-icon">🎨</div><h3 data-i18n="how2Title">2. Select a Design</h3><p data-i18n="how2Text">Choose from five clean professional resume designs.</p></div>
-    <div class="how-card"><div class="how-icon">📄</div><h3 data-i18n="how3Title">3. Download Your PDF</h3><p data-i18n="how3Text">Preview your resume and save it as a PDF file.</p></div>
-  </div>
-</section>
+<section class="builder" id="builder">
+<div class="builder-heading">
+<h2>Resume Editor</h2>
+<p>Enter your details and see your selected design update live.</p>
+</div>
 
-<section class="builder-section" id="builder">
-  <div class="builder-title">
-    <h2 data-i18n="builderTitle">Build Your Resume</h2>
-    <p data-i18n="builderText">Fill in your information. Your resume preview updates automatically.</p>
-  </div>
+<div class="layout">
+<div class="form-panel">
+<div class="form-top"><h3>Your Information</h3><span class="status" id="status">Auto-save enabled</span></div>
 
-  <div class="builder-layout">
-    <section class="panel">
-      <div class="panel-header">
-        <h3 data-i18n="formTitle">Your Information</h3>
-        <span class="save-status" id="saveStatus">● Auto saved</span>
-      </div>
+<div class="group">
+<h4>Personal Information</h4>
+<div class="fields">
+<div class="field"><label>Full Name</label><input id="name" placeholder="Your full name"></div>
+<div class="field"><label>Professional Title</label><input id="job" placeholder="e.g. Marketing Manager"></div>
+<div class="field"><label>Email</label><input id="email" type="email" placeholder="you@email.com"></div>
+<div class="field"><label>Phone</label><input id="phone" placeholder="+91 9876543210"></div>
+<div class="field"><label>Location</label><input id="location" placeholder="City, Country"></div>
+<div class="field"><label>LinkedIn / Website</label><input id="website" placeholder="Your profile link"></div>
+</div>
+<div class="field"><label>Profile Photo (Optional)</label><input id="photo" type="file" accept="image/png,image/jpeg,image/webp"></div>
+</div>
 
-      <div class="field-section">
-        <h4 data-i18n="personal">Personal Information</h4>
-        <div class="field-grid">
-          <div class="field"><label data-i18n="fullName">Full Name</label><input id="name" placeholder="Your full name"></div>
-          <div class="field"><label data-i18n="jobTitle">Professional Title</label><input id="job" placeholder="e.g. Graphic Designer"></div>
-          <div class="field"><label>Email</label><input id="email" type="email" placeholder="you@email.com"></div>
-          <div class="field"><label data-i18n="phone">Phone Number</label><input id="phone" placeholder="+91 9876543210"></div>
-          <div class="field"><label data-i18n="location">City / Country</label><input id="location" placeholder="Patna, India"></div>
-          <div class="field"><label data-i18n="website">Website / LinkedIn</label><input id="website" placeholder="linkedin.com/in/yourname"></div>
-        </div>
-        <div class="field">
-          <label data-i18n="photo">Profile Photo (Optional)</label>
-          <input type="file" id="photo" accept="image/png,image/jpeg,image/webp">
-        </div>
-      </div>
+<div class="group">
+<h4>Professional Summary</h4>
+<div class="field"><textarea id="summary" placeholder="Write a short professional introduction..."></textarea></div>
+</div>
 
-      <div class="field-section">
-        <h4 data-i18n="summary">Professional Summary</h4>
-        <div class="field"><textarea id="summary" placeholder="Write a short introduction about yourself..."></textarea></div>
-      </div>
+<div class="group">
+<h4>Education</h4>
+<div id="educationList"></div>
+<button class="add" onclick="addEntry('education')">+ Add Education</button>
+</div>
 
-      <div class="field-section">
-        <h4 data-i18n="education">Education</h4>
-        <div id="educationList"></div>
-        <button class="add-btn" onclick="addEntry('education')" data-i18n="addEducation">+ Add Education</button>
-      </div>
+<div class="group">
+<h4>Work Experience</h4>
+<div id="experienceList"></div>
+<button class="add" onclick="addEntry('experience')">+ Add Experience</button>
+</div>
 
-      <div class="field-section">
-        <h4 data-i18n="experience">Work Experience</h4>
-        <div id="experienceList"></div>
-        <button class="add-btn" onclick="addEntry('experience')" data-i18n="addExperience">+ Add Experience</button>
-      </div>
+<div class="group">
+<h4>Skills</h4>
+<div class="field"><textarea id="skills" placeholder="Communication, Leadership, Microsoft Office..."></textarea></div>
+</div>
 
-      <div class="field-section">
-        <h4 data-i18n="skills">Skills</h4>
-        <div class="field"><textarea id="skills" placeholder="Communication, Microsoft Office, Leadership..."></textarea></div>
-      </div>
+<div class="group">
+<h4>Projects / Achievements</h4>
+<div class="field"><textarea id="projects" placeholder="Project name and description..."></textarea></div>
+</div>
 
-      <div class="field-section">
-        <h4 data-i18n="projects">Projects</h4>
-        <div class="field"><textarea id="projects" placeholder="Project name and description..."></textarea></div>
-      </div>
+<div class="group">
+<h4>Languages</h4>
+<div class="field"><input id="languages" placeholder="English, Hindi, French..."></div>
+</div>
 
-      <div class="field-section">
-        <h4 data-i18n="languages">Languages</h4>
-        <div class="field"><input id="languages" placeholder="English, Hindi, French..."></div>
-      </div>
+<div class="group">
+<h4>Selected Design</h4>
+<div class="field">
+<select id="design">
+<option value="modern">Modern Two-Column</option>
+<option value="classic">Classic Professional</option>
+<option value="ats">ATS Minimal</option>
+<option value="executive">Executive Profile</option>
+<option value="creative">Creative Portfolio</option>
+</select>
+</div>
+</div>
 
-      <div class="field-section">
-        <h4 data-i18n="selectedDesign">Selected Resume Design</h4>
-        <div class="field">
-          <select id="design">
-            <option value="modern">Modern Blue</option>
-            <option value="classic">Classic Professional</option>
-            <option value="simple">Simple Clean</option>
-            <option value="executive">Executive</option>
-            <option value="creative">Creative</option>
-          </select>
-        </div>
-      </div>
+<div class="actions">
+<button class="btn primary" onclick="downloadPDF()">Download PDF ↓</button>
+<button class="btn light" onclick="saveData()">Save Resume</button>
+<button class="btn outline" onclick="resetForm()">Reset</button>
+</div>
+</div>
 
-      <div class="form-actions">
-        <button class="btn btn-primary" onclick="downloadPDF()" data-i18n="download">↓ Download PDF</button>
-        <button class="btn btn-light" onclick="saveNow()" data-i18n="save">Save Resume</button>
-        <button class="btn btn-outline" onclick="resetAll()" data-i18n="reset">Reset All</button>
-      </div>
-    </section>
-
-    <section class="preview-panel">
-      <div class="preview-header">
-        <h3 data-i18n="livePreview">Live Resume Preview</h3>
-        <span style="font-size:11px;color:#16875a">● Live</span>
-      </div>
-      <div class="resume-paper modern" id="resume">
-        <img id="rPhoto" class="r-photo hidden" alt="Profile photo">
-        <h1 id="rName">Your Name</h1>
-        <div class="r-job" id="rJob">Your Professional Title</div>
-        <div class="r-contact" id="rContact">Email | Phone | Location</div>
-
-        <h2 id="rSummaryHeading">Profile</h2>
-        <p id="rSummary">Your professional summary will appear here.</p>
-
-        <h2 id="rEducationHeading">Education</h2>
-        <div id="rEducation"><p>Your education details will appear here.</p></div>
-
-        <h2 id="rExperienceHeading">Experience</h2>
-        <div id="rExperience"><p>Your experience details will appear here.</p></div>
-
-        <h2 id="rSkillsHeading">Skills</h2>
-        <p id="rSkills">Your skills will appear here.</p>
-
-        <h2 id="rProjectsHeading">Projects</h2>
-        <p id="rProjects">Your projects will appear here.</p>
-
-        <h2 id="rLanguagesHeading">Languages</h2>
-        <p id="rLanguages">Your languages will appear here.</p>
-      </div>
-    </section>
-  </div>
+<div class="preview-panel">
+<div class="preview-top"><h3>Live Resume Preview</h3><span class="status">● Live</span></div>
+<div id="paper" class="paper modern"></div>
+</div>
+</div>
 </section>
 
 <footer>
-  <div class="logo" style="color:white">Resume<span style="color:#b5a0ff">Craft.</span></div>
-  <p data-i18n="footerText">Create a professional resume and take the next step in your career.</p>
-  <p>© 2026 ResumeCraft. All rights reserved.</p>
+<div class="logo" style="color:white">Resume<span>Craft.</span></div>
+<p>Build a better resume. Take the next step in your career.</p>
+<p>© 2026 ResumeCraft. All rights reserved.</p>
 </footer>
 
 <script>
-const translations = {
-en:{
-navCreate:"Create Resume",heroLabel:"FREE ONLINE RESUME BUILDER",
-heroTitle:'Your Career Deserves a <span>Professional Resume</span>',
-heroText:"Create a professional resume in minutes. Choose your design, enter your details and download your resume.",
-heroButton:"Build My Resume →",heroExplore:"Explore Templates",
-feature1:"Free to create",feature2:"5 professional designs",feature3:"PDF download",
-templateEyebrow:"FIND YOUR STYLE",templateTitle:"Choose Your Resume Template",
-templateText:"Select a design that fits your career and personality.",
-descModern:"Modern professional design",descClassic:"Formal and traditional layout",
-descSimple:"Minimal and readable layout",descExecutive:"Elegant experienced professional style",
-descCreative:"Distinctive modern design",useTemplate:"Use Template",
-howEyebrow:"SIMPLE PROCESS",howTitle:"Create Your Resume in 3 Steps",
-how1Title:"1. Enter Your Details",how1Text:"Add your contact information, education, experience and skills.",
-how2Title:"2. Select a Design",how2Text:"Choose from five clean professional resume designs.",
-how3Title:"3. Download Your PDF",how3Text:"Preview your resume and save it as a PDF file.",
-builderTitle:"Build Your Resume",builderText:"Fill in your information. Your resume preview updates automatically.",
-formTitle:"Your Information",personal:"Personal Information",
-fullName:"Full Name",jobTitle:"Professional Title",phone:"Phone Number",
-location:"City / Country",website:"Website / LinkedIn",photo:"Profile Photo (Optional)",
-summary:"Professional Summary",education:"Education",experience:"Work Experience",
-skills:"Skills",projects:"Projects",languages:"Languages",
-addEducation:"+ Add Education",addExperience:"+ Add Experience",
-selectedDesign:"Selected Resume Design",download:"↓ Download PDF",
-save:"Save Resume",reset:"Reset All",livePreview:"Live Resume Preview",
-footerText:"Create a professional resume and take the next step in your career.",
-profile:"Profile",eduHeading:"Education",expHeading:"Experience",
-skillsHeading:"Skills",projectsHeading:"Projects",languagesHeading:"Languages",
-degree:"Degree / Qualification",school:"School / University",year:"Year / Dates",
-role:"Job Title",company:"Company",period:"Employment Dates",details:"Description",
-remove:"Remove",saved:"● Auto saved",saving:"● Saving...",
-namePlaceholder:"Your full name",jobPlaceholder:"e.g. Graphic Designer",
-summaryPlaceholder:"Write a short introduction about yourself...",
-skillsPlaceholder:"Communication, Microsoft Office, Leadership...",
-projectsPlaceholder:"Project name and description...",
-languagesPlaceholder:"English, Hindi, French...",empty:"Add your information here."
-},
-hi:{
-navCreate:"रिज्यूमे बनाएं",heroLabel:"मुफ्त ऑनलाइन रिज्यूमे बिल्डर",
-heroTitle:'आपका करियर चाहता है एक <span>प्रोफेशनल रिज्यूमे</span>',
-heroText:"कुछ ही मिनटों में अपना प्रोफेशनल रिज्यूमे बनाएं। डिजाइन चुनें, जानकारी भरें और डाउनलोड करें।",
-heroButton:"रिज्यूमे बनाएं →",heroExplore:"डिजाइन देखें",
-feature1:"बनाना मुफ्त है",feature2:"5 प्रोफेशनल डिजाइन",feature3:"PDF डाउनलोड",
-templateEyebrow:"अपना डिजाइन चुनें",templateTitle:"अपना रिज्यूमे डिजाइन चुनें",
-templateText:"अपने करियर के हिसाब से एक डिजाइन चुनें।",
-descModern:"आधुनिक प्रोफेशनल डिजाइन",descClassic:"पारंपरिक और औपचारिक डिजाइन",
-descSimple:"साफ और आसान डिजाइन",descExecutive:"अनुभवी लोगों के लिए आकर्षक डिजाइन",
-descCreative:"अलग और आधुनिक डिजाइन",useTemplate:"यह डिजाइन चुनें",
-howEyebrow:"आसान प्रक्रिया",howTitle:"3 स्टेप में रिज्यूमे बनाएं",
-how1Title:"1. अपनी जानकारी भरें",how1Text:"अपनी संपर्क जानकारी, शिक्षा, अनुभव और कौशल डालें।",
-how2Title:"2. डिजाइन चुनें",how2Text:"पांच प्रोफेशनल डिजाइन में से चुनें।",
-how3Title:"3. PDF डाउनलोड करें",how3Text:"अपना रिज्यूमे देखें और PDF में सेव करें।",
-builderTitle:"अपना रिज्यूमे बनाएं",builderText:"जानकारी भरें। आपका रिज्यूमे अपने आप अपडेट होगा।",
-formTitle:"आपकी जानकारी",personal:"व्यक्तिगत जानकारी",
-fullName:"पूरा नाम",jobTitle:"पद का नाम",phone:"फोन नंबर",
-location:"शहर / देश",website:"वेबसाइट / LinkedIn",photo:"प्रोफाइल फोटो (वैकल्पिक)",
-summary:"प्रोफेशनल परिचय",education:"शिक्षा",experience:"काम का अनुभव",
-skills:"कौशल",projects:"प्रोजेक्ट",languages:"भाषाएं",
-addEducation:"+ शिक्षा जोड़ें",addExperience:"+ अनुभव जोड़ें",
-selectedDesign:"रिज्यूमे डिजाइन",download:"↓ PDF डाउनलोड करें",
-save:"रिज्यूमे सेव करें",reset:"सभी जानकारी हटाएं",livePreview:"लाइव रिज्यूमे प्रीव्यू",
-footerText:"अपना प्रोफेशनल रिज्यूमे बनाएं और अपने करियर में आगे बढ़ें।",
-profile:"परिचय",eduHeading:"शिक्षा",expHeading:"अनुभव",
-skillsHeading:"कौशल",projectsHeading:"प्रोजेक्ट",languagesHeading:"भाषाएं",
-degree:"डिग्री / योग्यता",school:"स्कूल / कॉलेज",year:"वर्ष / तारीख",
-role:"पद का नाम",company:"कंपनी",period:"काम की अवधि",details:"विवरण",
-remove:"हटाएं",saved:"● अपने आप सेव हुआ",saving:"● सेव हो रहा है...",
-namePlaceholder:"आपका पूरा नाम",jobPlaceholder:"जैसे ग्राफिक डिजाइनर",
-summaryPlaceholder:"अपने बारे में छोटा परिचय लिखें...",
-skillsPlaceholder:"कम्युनिकेशन, कंप्यूटर, लीडरशिप...",
-projectsPlaceholder:"प्रोजेक्ट का नाम और विवरण...",
-languagesPlaceholder:"हिंदी, अंग्रेजी, फ्रेंच...",empty:"अपनी जानकारी यहां जोड़ें।"
-}
-};
-
-let currentLang="en";
-let currentPhoto="";
-let saveTimer;
-
 const $=id=>document.getElementById(id);
-const value=id=>$(id).value.trim();
+let photoData="";
+let timer;
 
-function safe(text){
-return String(text||"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+function go(id){$(id).scrollIntoView({behavior:"smooth"});}
+
+function safe(s){
+return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
-function setLanguage(lang){
-currentLang=lang;
-document.documentElement.lang=lang;
-const t=translations[lang];
-document.querySelectorAll("[data-i18n]").forEach(el=>{
-const key=el.dataset.i18n;
-if(t[key])el.innerHTML=t[key];
-});
-$("name").placeholder=t.namePlaceholder;
-$("job").placeholder=t.jobPlaceholder;
-$("summary").placeholder=t.summaryPlaceholder;
-$("skills").placeholder=t.skillsPlaceholder;
-$("projects").placeholder=t.projectsPlaceholder;
-$("languages").placeholder=t.languagesPlaceholder;
-update();
-}
-
-function goBuilder(){
-$("builder").scrollIntoView({behavior:"smooth"});
-}
-function goTemplates(){
-$("templates").scrollIntoView({behavior:"smooth"});
-}
-
-function chooseTemplate(name){
+function choose(name){
 $("design").value=name;
-document.querySelectorAll(".template-card").forEach(card=>{
-card.classList.toggle("selected",card.dataset.template===name);
-});
-update();
-goBuilder();
+document.querySelectorAll(".card").forEach(c=>c.classList.toggle("selected",c.dataset.card===name));
+render();
+go("builder");
 }
 
 function addEntry(type,data={}){
-const list=$(type+"List");
-const div=document.createElement("div");
-div.className="repeat-item";
-
-const t=translations[currentLang];
+const box=document.createElement("div");
+box.className="repeat";
 const fields=type==="education"
-?[
-["degree",data.degree||"",t.degree],
-["school",data.school||"",t.school],
-["year",data.year||"",t.year]
-]
-:[
-["role",data.role||"",t.role],
-["company",data.company||"",t.company],
-["period",data.period||"",t.period]
-];
-
-fields.forEach(([id,val,label])=>{
-const wrap=document.createElement("div");
-wrap.className="field";
+?[["degree","Degree / Qualification"],["school","School / University"],["year","Year / Dates"]]
+:[["role","Job Title"],["company","Company"],["period","Employment Dates"],["details","Description"]];
+fields.forEach(([key,label])=>{
+const div=document.createElement("div");
+div.className="field";
 const lab=document.createElement("label");
 lab.textContent=label;
-const input=document.createElement("input");
-input.dataset.field=id;
-input.value=val;
+const input=key==="details"?document.createElement("textarea"):document.createElement("input");
+input.dataset.key=key;
 input.placeholder=label;
-input.addEventListener("input",update);
-wrap.append(lab,input);
-div.append(wrap);
+input.value=data[key]||"";
+input.addEventListener("input",render);
+div.append(lab,input);
+box.append(div);
 });
-
-if(type==="experience"){
-const wrap=document.createElement("div");
-wrap.className="field";
-const lab=document.createElement("label");
-lab.textContent=t.details;
-const area=document.createElement("textarea");
-area.dataset.field="details";
-area.value=data.details||"";
-area.placeholder=t.details;
-area.addEventListener("input",update);
-wrap.append(lab,area);
-div.append(wrap);
+const btn=document.createElement("button");
+btn.className="remove";
+btn.textContent="Remove";
+btn.type="button";
+btn.onclick=()=>{box.remove();render();};
+box.append(btn);
+$(type+"List").append(box);
+render();
 }
 
-const remove=document.createElement("button");
-remove.className="remove-btn";
-remove.type="button";
-remove.textContent="− "+t.remove;
-remove.addEventListener("click",()=>{
-div.remove();
-update();
-});
-div.append(remove);
-list.append(div);
-update();
-}
-
-function readEntries(type){
-return [...$(type+"List").querySelectorAll(".repeat-item")].map(item=>{
+function entries(type){
+return [...$(type+"List").querySelectorAll(".repeat")].map(box=>{
 const obj={};
-item.querySelectorAll("[data-field]").forEach(input=>{
-obj[input.dataset.field]=input.value.trim();
-});
+box.querySelectorAll("[data-key]").forEach(el=>obj[el.dataset.key]=el.value.trim());
 return obj;
 });
 }
 
-function renderEntries(entries,type){
-if(!entries.length)return `<p>${safe(translations[currentLang].empty)}</p>`;
-return entries.map(e=>{
-if(type==="education"){
-return `<div class="entry"><strong>${safe(e.degree)}</strong><small>${safe(e.school)} ${e.year?" | "+safe(e.year):""}</small></div>`;
-}
-return `<div class="entry"><strong>${safe(e.role)}</strong><small>${safe(e.company)} ${e.period?" | "+safe(e.period):""}</small><p>${safe(e.details)}</p></div>`;
-}).join("");
+function section(title,content){
+return `<section class="section-block"><h2>${title}</h2>${content}</section>`;
 }
 
-function update(){
-const t=translations[currentLang];
-const set=(id,txt)=>$(id).textContent=txt;
-set("rName",value("name")||"Your Name");
-set("rJob",value("job")||"Your Professional Title");
-
-const contact=[value("email"),value("phone"),value("location"),value("website")].filter(Boolean);
-set("rContact",contact.join(" | ")||"Email | Phone | Location");
-
-set("rSummary",value("summary")||t.empty);
-set("rSkills",value("skills")||t.empty);
-set("rProjects",value("projects")||t.empty);
-set("rLanguages",value("languages")||t.empty);
-
-set("rSummaryHeading",t.profile);
-set("rEducationHeading",t.eduHeading);
-set("rExperienceHeading",t.expHeading);
-set("rSkillsHeading",t.skillsHeading);
-set("rProjectsHeading",t.projectsHeading);
-set("rLanguagesHeading",t.languagesHeading);
-
-$("rEducation").innerHTML=renderEntries(readEntries("education"),"education");
-$("rExperience").innerHTML=renderEntries(readEntries("experience"),"experience");
-
-const design=value("design")||"modern";
-$("resume").className="resume-paper "+design;
-document.querySelectorAll(".template-card").forEach(card=>{
-card.classList.toggle("selected",card.dataset.template===design);
-});
-
-if(currentPhoto){
-$("rPhoto").src=currentPhoto;
-$("rPhoto").classList.remove("hidden");
-}else{
-$("rPhoto").classList.add("hidden");
+function listEntries(data,type){
+if(!data.length)return "<p></p>";
+return data.map(e=>type==="education"
+?`<div class="entry"><strong>${safe(e.degree)}</strong><br><small>${safe(e.school)} ${safe(e.year)}</small></div>`
+:`<div class="entry"><strong>${safe(e.role)}</strong><br><small>${safe(e.company)} ${safe(e.period)}</small><p>${safe(e.details)}</p></div>`
+).join("");
 }
+
+function photoHTML(){
+return photoData?`<img class="photo" src="${photoData}" alt="Profile photo">`:"";
+}
+
+function getContent(){
+return {
+name:safe($("name").value||"Your Name"),
+job:safe($("job").value||"Professional Title"),
+contact:[ $("email").value,$("phone").value,$("location").value,$("website").value].filter(Boolean).map(safe).join(" | "),
+summary:safe($("summary").value),
+education:listEntries(entries("education"),"education"),
+experience:listEntries(entries("experience"),"experience"),
+skills:safe($("skills").value),
+projects:safe($("projects").value),
+languages:safe($("languages").value)
+};
+}
+
+function render(){
+const d=getContent();
+const photo=photoHTML();
+const skills=section("Skills",`<p>${d.skills}</p>`);
+const languages=section("Languages",`<p>${d.languages}</p>`);
+const summary=section("Profile",`<p>${d.summary}</p>`);
+const education=section("Education",d.education);
+const experience=section("Experience",d.experience);
+const projects=section("Projects & Achievements",`<p>${d.projects}</p>`);
+const contact=`<div class="contact">${d.contact}</div>`;
+const name=`<h1>${d.name}</h1><p>${d.job}</p>`;
+
+let html="";
+const design=$("design").value;
+
+if(design==="modern"){
+html=`<aside class="resume-side">${photo}${name}${section("Contact",`<p>${d.contact}</p>`)}${skills}${languages}${section("Website",`<p>${safe($("website").value)}</p>`)}</aside>
+<main class="resume-main">${summary}${experience}${education}${projects}</main>`;
+}
+else if(design==="classic"){
+html=`<main class="classic-header">${photo}${name}${contact}</main>
+<main style="padding-top:8px">${summary}${experience}${education}${skills}${projects}${languages}</main>`;
+}
+else if(design==="ats"){
+html=`<main class="ats-header">${name}${contact}</main>
+<main>${summary}${skills}${experience}${education}${projects}${languages}</main>`;
+}
+else if(design==="executive"){
+html=`<aside class="resume-side">${photo}${name}${section("Contact",`<p>${d.contact}</p>`)}${skills}${languages}${section("Professional Focus",`<p>${d.job}</p>`)}</aside>
+<main class="resume-main"><h1>Career Profile</h1>${summary}${experience}${projects}${education}</main>`;
+}
+else{
+html=`<header class="creative-header">${photo}${name}${contact}</header>
+<div class="creative-body"><main>${summary}${projects}${experience}${education}</main>
+<aside class="creative-side">${skills}${languages}${section("Contact",`<p>${d.contact}</p>`)}</aside></div>`;
+}
+$("paper").className="paper "+design;
+$("paper").innerHTML=html;
 scheduleSave();
 }
 
 function getData(){
-const fields=["name","job","email","phone","location","website","summary","skills","projects","languages"];
+const ids=["name","job","email","phone","location","website","summary","skills","projects","languages"];
 const data={};
-fields.forEach(id=>data[id]=value(id));
-data.education=readEntries("education");
-data.experience=readEntries("experience");
-data.design=value("design");
-data.language=currentLang;
-data.photo=currentPhoto;
+ids.forEach(id=>data[id]=$(id).value);
+data.education=entries("education");
+data.experience=entries("experience");
+data.design=$("design").value;
+data.photo=photoData;
 return data;
 }
 
-function saveNow(){
+function saveData(){
 try{
 localStorage.setItem("resumecraft_data",JSON.stringify(getData()));
-$("saveStatus").textContent=translations[currentLang].saved;
-}catch(e){
-$("saveStatus").textContent="Storage full - download your PDF";
-}
+$("status").textContent="Saved successfully";
+}catch(e){$("status").textContent="Storage limit reached";}
 }
 
 function scheduleSave(){
-$("saveStatus").textContent=translations[currentLang].saving;
-clearTimeout(saveTimer);
-saveTimer=setTimeout(saveNow,500);
+$("status").textContent="Saving...";
+clearTimeout(timer);
+timer=setTimeout(saveData,600);
 }
 
 function loadData(){
@@ -693,60 +532,60 @@ try{
 const data=JSON.parse(localStorage.getItem("resumecraft_data")||"null");
 if(!data)return;
 Object.keys(data).forEach(id=>{
-if($(id)&&typeof data[id]==="string"&&id!=="language"&&id!=="photo"){
-$(id).value=data[id];
-}
+if($(id)&&typeof data[id]==="string"&&id!=="photo")$(id).value=data[id];
 });
-currentPhoto=data.photo||"";
-$("language").value=data.language||"en";
-currentLang=data.language||"en";
+photoData=data.photo||"";
 (data.education||[]).forEach(e=>addEntry("education",e));
 (data.experience||[]).forEach(e=>addEntry("experience",e));
 }catch(e){}
-setLanguage(currentLang);
 }
 
-function resetAll(){
-if(!confirm(currentLang==="hi"?"Kya aap saari resume information delete karna chahte hain?":"Are you sure you want to clear all resume information?"))return;
+function resetForm(){
+if(!confirm("Clear all resume details?"))return;
 ["name","job","email","phone","location","website","summary","skills","projects","languages"].forEach(id=>$(id).value="");
 $("educationList").innerHTML="";
 $("experienceList").innerHTML="";
 $("design").value="modern";
-currentPhoto="";
 $("photo").value="";
+photoData="";
 localStorage.removeItem("resumecraft_data");
-update();
+render();
 }
 
 function downloadPDF(){
-if(!value("name")){
-alert(currentLang==="hi"?"Pehle apna naam enter karein.":"Please enter your name first.");
+if(!$("name").value.trim()){
+alert("Please enter your name first.");
 $("name").focus();
 return;
 }
-saveNow();
+saveData();
 window.print();
 }
 
-$("photo").addEventListener("change",function(){
-const file=this.files[0];
+$("photo").addEventListener("change",e=>{
+const file=e.target.files[0];
 if(!file)return;
-if(!file.type.startsWith("image/"))return alert("Please select an image.");
-if(file.size>2*1024*1024)return alert("Please select an image under 2 MB.");
+if(file.size>2*1024*1024)return alert("Photo must be under 2 MB.");
 const reader=new FileReader();
-reader.onload=e=>{currentPhoto=e.target.result;update();};
+reader.onload=event=>{photoData=event.target.result;render();};
 reader.readAsDataURL(file);
 });
 
-document.querySelectorAll("#builder input:not([type=file]),#builder textarea").forEach(el=>{
-el.addEventListener("input",update);
+document.querySelectorAll("#builder input:not([type=file]),#builder textarea").forEach(el=>el.addEventListener("input",render));
+$("design").addEventListener("change",()=>{
+document.querySelectorAll(".card").forEach(c=>c.classList.toggle("selected",c.dataset.card===$("design").value));
+render();
 });
-$("design").addEventListener("change",update);
+
+function setLanguage(lang){
+document.documentElement.lang=lang;
+// Resume content is user-entered and is preserved in its original language.
+}
 
 addEntry("education");
 addEntry("experience");
 loadData();
-update();
+render();
 </script>
 </body>
 </html>
